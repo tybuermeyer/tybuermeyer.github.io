@@ -28,6 +28,28 @@ function applyConfig(config) {
   document.querySelectorAll('[data-config="nav-about"]').forEach(el => el.textContent = config.nav.about);
   document.querySelectorAll('[data-config="nav-contact"]').forEach(el => el.textContent = config.nav.contact);
 
+  // About page fields — only present on about.html, so these are safe no-ops elsewhere.
+  const bioEl = document.querySelector('[data-config="about-bio"]');
+  if (bioEl) bioEl.textContent = config.about.bio;
+
+  const eduEl = document.querySelector('[data-config="about-education"]');
+  if (eduEl) eduEl.textContent = config.about.education;
+
+  const skillsEl = document.querySelector('[data-config="about-skills"]');
+  if (skillsEl && config.about.skills) {
+    skillsEl.innerHTML = config.about.skills.map(s => `<span class="skill-tag mono">${s}</span>`).join('');
+  }
+
+  const photoEl = document.querySelector('[data-config="about-photo"]');
+  if (photoEl) {
+    if (config.about.photo) {
+      photoEl.src = config.about.photo;
+      photoEl.style.display = '';
+    } else {
+      photoEl.style.display = 'none';
+    }
+  }
+
   const reel = document.querySelector('[data-config="homepage-reel"]');
   if (reel && config.homepage_reel_video) {
     reel.src = `${config.homepage_reel_video}?autoplay=1&loop=1&muted=1&background=1`;
