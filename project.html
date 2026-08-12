@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project — Ty Buermeyer</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <nav class="site-nav" style="background:var(--bg);">
+    <a href="/" class="logo display" data-config="name">TY BUERMEYER</a>
+    <div class="links">
+      <a href="/work.html" class="active" data-config="nav-work">Work</a>
+      <a href="/about.html" data-config="nav-about">About</a>
+      <a href="/contact.html" data-config="nav-contact">Contact</a>
+    </div>
+  </nav>
+
+  <main id="project-page"></main>
+
+  <footer class="site-footer">
+    <span>&copy; <span id="year"></span> <span data-config="name">Ty Buermeyer</span></span>
+    <div class="footer-links mono">
+      <a data-config="email" href="mailto:">Email</a>
+      <a data-config="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/projects.js"></script>
+  <script>renderProjectPage();</script>
+</body>
+</html>

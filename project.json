@@ -1,0 +1,13 @@
+{
+  "title": "Ireland / Denmark",
+  "year": 2025,
+  "medium": "video",
+  "category": "Travel",
+  "role": "Director, Editor",
+  "description": "Traveling with a camera always makes foreign places feel like home. Shooting on the move pushed me to compose quickly while still gathering enough footage to tell a real story.",
+  "thumbnail": "thumbnail.jpg",
+  "hero": "hero.jpg",
+  "video": "https://player.vimeo.com/video/REPLACE_WITH_YOUR_VIMEO_ID",
+  "gallery": ["still-01.jpg", "still-02.jpg"],
+  "featured": true
+}

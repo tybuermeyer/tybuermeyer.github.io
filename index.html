@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ty Buermeyer — Filmmaker / Photographer / Editor</title>
+  <meta name="description" content="Portfolio of Ty Buermeyer — filmmaker, photographer, and editor.">
+  <meta property="og:title" content="Ty Buermeyer — Filmmaker / Photographer / Editor">
+  <meta property="og:description" content="Portfolio of Ty Buermeyer — filmmaker, photographer, and editor.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a href="/" class="logo display" data-config="name">TY BUERMEYER</a>
+    <div class="links">
+      <a href="/work.html" class="active" data-config="nav-work">Work</a>
+      <a href="/about.html" data-config="nav-about">About</a>
+      <a href="/contact.html" data-config="nav-contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <iframe data-config="homepage-reel" src="" allow="autoplay; fullscreen" title="Showreel"></iframe>
+    <div class="viewfinder">
+      <span class="vf-tl"></span><span class="vf-tr"></span>
+      <span class="vf-bl"></span><span class="vf-br"></span>
+    </div>
+    <div class="hero-content">
+      <h1 class="display" data-config="name">Ty Buermeyer</h1>
+      <p data-config="title">Filmmaker / Photographer / Editor</p>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top: 80px; padding-bottom: 80px;">
+    <p class="section-label reveal">Selected work</p>
+    <!-- The featured project grid will load here automatically in the next step —
+         no need to edit this file when you add new projects. -->
+    <div id="featured-grid" class="project-grid reveal"></div>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; <span id="year"></span> <span data-config="name">Ty Buermeyer</span></span>
+    <div class="footer-links mono">
+      <a data-config="email" href="mailto:">Email</a>
+      <a data-config="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/projects.js"></script>
+  <script>renderFeaturedGrid();</script>
+</body>
+</html>

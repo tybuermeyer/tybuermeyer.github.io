@@ -1,0 +1,19 @@
+{
+  "name": "Ty Buermeyer",
+  "title": "Filmmaker / Photographer / Editor",
+  "email": "your-email@example.com",
+  "instagram": "https://instagram.com/yourhandle",
+  "linkedin": "",
+  "nav": {
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "homepage_reel_video": "https://player.vimeo.com/video/REPLACE_ME",
+  "colors": {
+    "background": "#000000",
+    "text": "#ffffff",
+    "text_muted": "#8a8a8a",
+    "accent": "#c1502b"
+  }
+}
