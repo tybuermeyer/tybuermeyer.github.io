@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Sets the theme before the page paints, so it never flashes. -->
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tyler Buermeyer</title>
+  <meta name="description" content="Ty Buermeyer — videographer and photographer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=26">
+</head>
+<body>
+  <!-- Mobile menu (932px and below) -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <button class="close label" type="button" aria-label="Close menu">Close</button>
+    <nav id="mobile-links" aria-label="Main"></nav>
+    <button class="theme-toggle label" type="button" data-theme-toggle></button>
+  </div>
+
+  <div class="site-container">
+    <header class="site-header">
+      <div class="brand">
+        <a class="logo" id="logo" href="#/work"></a>
+        <p class="role dim">Videographer &amp; photographer</p>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Main"></nav>
+      <button class="theme-toggle label" type="button" data-theme-toggle></button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open menu"><i></i><i></i><i></i></button>
+    </header>
+
+    <main id="app"></main>
+
+    <footer class="site-footer grid-12">
+      <span class="footer-name label-strong"></span>
+      <span class="label dim">Videographer &amp; photographer</span>
+      <span class="label dim" id="footer-text"></span>
+      <a href="#" class="back-to-top label" id="back-to-top" aria-label="Back to top">Top</a>
+    </footer>
+  </div>
+
+  <!-- Lightbox for photos -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <button class="close label" type="button" aria-label="Close">Close</button>
+    <div class="lightbox-stage"></div>
+    <button class="zone prev" type="button" aria-label="Previous photo"><span class="label">Prev</span></button>
+    <button class="zone next" type="button" aria-label="Next photo"><span class="label">Next</span></button>
+    <div class="counter label"></div>
+  </div>
+
+  <script src="js/content.js?v=27"></script>
+  <script src="js/app.js?v=26"></script>
+</body>
+</html>
