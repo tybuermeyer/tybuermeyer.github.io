@@ -97,8 +97,10 @@ window.SITE = {
         "Student Organization Night",
         "Hispanic culture presentation",
         "LGBTQ+ Heritage Month",
+        "Homecoming Parade",
         "Native American and Indigenous Peoples Heritage Month",
-        "Homecoming Parade"
+        "Madison Cares Parents Instagram video",
+        "Student Leadership De-Stress Fest radio ad"
       ] },
       gallery: "video",
       cover: CDN + "bc8bfd2a-7a74-470e-aef9-983bedb86efc_car_4x3.JPG?h=612f2923b9656b893de3bf3ea5002aa6",
