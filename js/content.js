@@ -100,6 +100,7 @@ window.SITE = {
       ] },
       gallery: "video",
       cover: CDN + "bc8bfd2a-7a74-470e-aef9-983bedb86efc_car_4x3.JPG?h=612f2923b9656b893de3bf3ea5002aa6",
+      focus: "50% 88%",   // home page crop: a higher second number moves the photo up (less headroom)
       // FILLER: swap in Ty's own words about the job.
       description: "SACM is Student Affairs, Communications and Marketing at James Madison University. I make videos for the team that show student events, organizations and life on campus.",
       modules: [
@@ -135,6 +136,7 @@ window.SITE = {
       year: "2026",
       gallery: "video",
       cover: "images/palindrome/palindrome-01.jpg",
+      homeStill: "images/palindrome/palindrome-home.jpg",   // home page only: the first still, moved down with extra sky above
       description: "A short film shot in New York City in summer 2026.",
       modules: [
         { type: "video", embed: "", ratio: "16/9", label: "Palindrome" },

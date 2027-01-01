@@ -605,7 +605,7 @@
 
   function stillOf(p) {
     const grid = (p.modules || []).find(m => m.type === "grid");
-    return (grid && grid.images[0] && grid.images[0].src) || p.cover || "";
+    return p.homeStill || (grid && grid.images[0] && grid.images[0].src) || p.cover || "";
   }
   function countOf(p, unit) {
     const all = (p.modules || []).flatMap(m => m.type === "row" ? m.items : [m]);

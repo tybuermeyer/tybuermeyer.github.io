@@ -7,6 +7,7 @@ A replica of tybuermeyer.myportfolio.com (Adobe Portfolio) as a plain HTML/CSS/J
 
 - **Add a project:** copy a project block in `projects`, give it a new key (that's its URL, `#/key`), then add the key to `galleries.work.projects` or `galleries.video.projects`.
 - **Image:** set `src` to a URL or a local path like `images/photo.jpg`. Leave it `""` to show a grey placeholder box with a cross. A broken image also turns into the placeholder.
+- **Home page crop:** `focus` picks which part of a project's picture the home page keeps, for example `"top"` or `"50% 88%"`. `homeStill` uses a different picture on the home page only.
 - **Video:** set `embed` to a YouTube (`https://www.youtube.com/embed/ID`) or Vimeo (`https://player.vimeo.com/video/ID`) URL. `ratio` is `"16/9"` or `"9/16"`.
 - **Video still:** `still` is the picture shown before someone presses Play. Leave it out and the player shows straight away.
 - **Several videos in one job:** give each highlighted video a `title` and `text`, and put the rest in `{ type: "tiles", title: "...", items: [ ... ] }`. JMU SACM is the example.
