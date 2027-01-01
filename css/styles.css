@@ -190,9 +190,19 @@ body.menu-open { overflow: hidden; }
 .tags { grid-column: 7 / 13; font-size: var(--label); line-height: 1.25; }
 .tags h2 { font-size: inherit; font-weight: 400; font-style: italic; }
 .tags ul { margin: 0; font-weight: var(--medium); }
-.has-tags .opener-title { grid-column: 1 / 7; grid-row: 1; }
-.has-tags .intro { grid-column: 7 / 10; grid-row: 1; font-size: clamp(16px, 1.15vw, 24px); }
-.has-tags .tags { grid-column: 10 / 13; grid-row: 1; font-size: clamp(14px, 1vw, 20px); }
+/* The description and the list (a heading and up to four rows, in two columns) are set in
+   five lines that run from the top of the title's letters to the bottom. All of it
+   is sized from the title, so it stays level at any width. */
+.opener.has-tags { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: calc(var(--display) * .24); }
+.has-tags .opener-title { grid-column: 1; grid-row: 1; }
+.has-tags h1 { white-space: nowrap; }
+.has-tags .metas { width: 0; min-width: 100%; }
+.has-tags .intro, .has-tags .tags { --line: calc(var(--display) * .161); margin-top: calc(var(--display) * .01); font-size: calc(var(--display) * .112); line-height: var(--line); letter-spacing: -.01em; }
+.has-tags .tags ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); column-gap: calc(var(--display) * .17); white-space: nowrap; }
+.has-tags .tags li { grid-column: 2; }
+.has-tags .tags li:nth-child(-n + 3) { grid-column: 1; }
+.has-tags .intro { grid-column: 2; grid-row: 1; max-width: 22em; font-size: calc(var(--display) * .126); }
+.has-tags .tags { grid-column: 3; grid-row: 1; }
 
 .has-side .opener-title { grid-row: 1; }
 .has-side h1 { font-size: calc(var(--display) * 1.18); }
@@ -410,10 +420,13 @@ body.menu-open { overflow: hidden; }
 body.lightbox-open { overflow: hidden; }
 
 /* ---------- Small laptop (≤ 1100px): description and list drop under the title ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
+  .opener.has-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--pad); }
   .has-tags .opener-title { grid-column: 1 / -1; }
-  .has-tags .intro { grid-column: 1 / 7; grid-row: 2; }
-  .has-tags .tags { grid-column: 7 / 13; grid-row: 2; }
+  .has-tags .intro, .has-tags .tags { margin-top: 0; line-height: 1.3; }
+  .has-tags .intro { grid-column: 1; grid-row: 2; max-width: none; font-size: 16px; }
+  .has-tags .tags { grid-column: 2; grid-row: 2; font-size: 14px; }
+  .has-tags .tags ul { display: block; }
 }
 
 /* ---------- Tablet (≤ 932px) ---------- */
@@ -450,7 +463,7 @@ body.lightbox-open { overflow: hidden; }
   .opener.has-side { display: flex; flex-direction: column; align-items: stretch; row-gap: 0; }
   .has-side .intro, .has-side .opener-media { align-self: stretch; }
   .has-tags .intro { font-size: var(--read); }
-  .has-tags .tags { font-size: var(--text); }
+  .has-tags .tags { font-size: min(var(--text), 3.6vw); }   /* the longest line stays on one line */
   .opener-media { margin-top: 32px; }
   .lead-in { margin-top: 36px; }
   .modules { margin-top: 32px; }
