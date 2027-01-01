@@ -499,7 +499,7 @@ body.lightbox-open { overflow: hidden; }
 .bio h1 {
   margin-left: -.05em; white-space: nowrap;
   font-size: calc((100vw - 2 * var(--edge)) * .131); font-weight: var(--heavy);
-  letter-spacing: -.065em; line-height: .84;
+  letter-spacing: -.024em; line-height: .84;   /* tight, but no two letters touch */
 }
 .bio p { margin: calc(3vw + 16px) 0 72px; font-size: clamp(18px, 1.6vw, 30px); letter-spacing: -.02em; line-height: 1.25; color: var(--dim); }
 .bio p span { display: block; }
@@ -508,7 +508,7 @@ body.lightbox-open { overflow: hidden; }
 /* A thin line, margin to margin, marks the change from one type of work to the next. */
 .home-section + .home-section { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--ink); }
 .home-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
-.home-head h2 { font-size: calc(var(--display-m) * 1.56); font-style: italic; line-height: 1.1; letter-spacing: -.03em; font-weight: var(--medium); }
+.home-head h2 { font-size: calc(var(--display-m) * 1.443); font-style: italic; line-height: 1.1; letter-spacing: -.03em; font-weight: var(--medium); }
 .home-head p { font-size: var(--label); font-style: italic; color: var(--dim); }
 
 .home-grid {
