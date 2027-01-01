@@ -63,7 +63,7 @@ window.SITE = {
     work: {
       title: "Photography",
       pageTitle: "Photo",
-      heading: "Photography",   // the large title on the Photo page
+      heading: "Photo",         // the large title on the Photo page
       projects: ["copy-of-irelanddemark", "portugtal", "bus", "savannah-pt2"]
     },
     video: {
