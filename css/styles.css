@@ -178,16 +178,17 @@ body.menu-open { overflow: hidden; }
 .tags ul { margin: 0; font-weight: var(--medium); }
 /* With a list of work, the description runs in grey under the title, as on the home
    page, and the list (a heading, then two columns of three) starts halfway across.
-   The list's four lines run from the top of the title's letters to the bottom,
-   sized from the title, so it stays level at any width. */
-.opener.has-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--pad); }
-.has-tags .opener-title { grid-column: 1; }
-.has-tags h1 { white-space: nowrap; }
-.has-tags .intro { max-width: 40em; text-wrap: balance; margin-top: calc(var(--display) * .17 + 8px); font-size: calc(var(--display) * .132); color: var(--dim); }
-.has-tags .metas { margin-top: calc(var(--display) * .12 + 10px); }
+   The list's first line is level with the description's first line, and its last
+   line with the Type and Year line. */
+.opener.has-tags { --drop: calc(var(--display) * .17 + 8px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--pad); }
+.has-tags .opener-title { display: contents; }
+.has-tags h1 { grid-column: 1 / -1; white-space: nowrap; }
+.has-tags .intro { grid-column: 1; grid-row: 2; max-width: 40em; text-wrap: balance; margin-top: var(--drop); font-size: calc(var(--display) * .132); color: var(--dim); }
+.has-tags .metas { grid-column: 1; grid-row: 3; margin-top: calc(var(--display) * .12 + 10px); }
 .has-tags .tags {
-  --line: calc(var(--display) * .2147);
-  grid-column: 2; display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); justify-content: start; column-gap: calc(var(--display) * .17);
+  --line: calc(var(--display) * .1716);
+  grid-column: 2; grid-row: 2 / 4; align-self: stretch; margin: calc(var(--drop) + var(--display) * .007) 0 0;
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); place-content: space-between start; column-gap: calc(var(--display) * .17);
   font-size: calc(var(--display) * .112); line-height: var(--line); letter-spacing: -.01em; white-space: nowrap;
 }
 .has-tags .tags ul { display: contents; }
@@ -415,7 +416,7 @@ body.lightbox-open { overflow: hidden; }
 /* ---------- Small laptop (≤ 1240px): the list beside the title becomes one column ---------- */
 @media (max-width: 1240px) {
   .has-tags .intro { font-size: 16px; }
-  .has-tags .tags { font-size: 14px; line-height: 1.3; }
+  .has-tags .tags { margin-block: calc(var(--drop) + 1px) 0; font-size: 14px; line-height: 1.3; }
   .has-tags .tags, .has-tags .tags ul { display: block; white-space: normal; }
 }
 
@@ -448,8 +449,9 @@ body.lightbox-open { overflow: hidden; }
   .intro, .tags, .has-side .intro { padding: 24px 0 0; }
   .opener.has-side { display: flex; flex-direction: column; align-items: stretch; row-gap: 0; }
   .has-side .intro, .has-side .opener-media { align-self: stretch; }
+  .has-tags .opener-title { display: block; }
   .has-tags .intro { padding: 0; font-size: var(--read); }
-  .has-tags .tags { font-size: min(var(--text), 3.6vw); }   /* the longest line stays on one line */
+  .has-tags .tags { margin: 0; font-size: min(var(--text), 3.6vw); }   /* the longest line stays on one line */
   .opener-media { margin-top: 32px; }
   .lead-in { margin-top: 36px; }
   .modules { margin-top: 32px; }
