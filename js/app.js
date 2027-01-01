@@ -229,7 +229,7 @@
     const leadIn = side && list[0]?.type === "text" && isMedia(list[1]) && !isTall(list[1]) ? list.shift() : null;
 
     const header = `
-      <header class="opener grid-12 ${side ? "has-side" : ""}">
+      <header class="opener grid-12 ${side ? "has-side" : ""} ${p.tags ? "has-tags" : ""}">
         <div class="opener-title">
           <h1>${esc(p.title).replace(/\//g, "/<wbr>")}</h1>
           ${rows.length ? `<div class="metas">
@@ -687,6 +687,12 @@
     if (lb.classList.contains("open")) closeLightbox();
     render();
   }
-  window.addEventListener("hashchange", navigate);
+  // Home: the small name joins the menu once the very large one has scrolled away.
+  const checkName = () => {
+    const name = $(".bio h1");
+    document.body.classList.toggle("name-gone", !!name && name.getBoundingClientRect().bottom < 60);
+  };
+  window.addEventListener("scroll", checkName, { passive: true });
+  window.addEventListener("hashchange", () => { navigate(); checkName(); });
   navigate();
 })();
