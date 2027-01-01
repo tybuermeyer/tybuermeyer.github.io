@@ -13,9 +13,9 @@
 
   /* ---------- Route lookup ---------- */
   function resolve(route) {
-    // The home shows every project; "video" and "work" are the same page, filtered.
-    if (route === "index" || route === "") return { kind: "home", id: "index", filter: null };
-    if (S.galleries[route]) return { kind: "home", id: route, filter: route };
+    // The home shows every project; "video" and "work" are places on that page to scroll to.
+    if (route === "index" || route === "") return { kind: "home", id: "index", section: null };
+    if (S.galleries[route]) return { kind: "home", id: "index", section: route };
     if (S.projects[route]) return { kind: "project", id: route, data: S.projects[route] };
     if (S.pages[route]) return { kind: "page", id: route, data: S.pages[route] };
     return null;
@@ -47,10 +47,7 @@
   function renderChrome(activeNav) {
     const links = S.nav.map(n => {
       const on = n.to === activeNav;
-      // Clicking an active filter (Videographer / Photographer) clears it.
-      const onHome = (resolve(currentRoute()) || {}).kind === "home";
-      const to = on && onHome && S.galleries[n.to] ? "index" : n.to;
-      return `<a href="${href(to)}" class="${on ? "active" : ""}"${on ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`;
+      return `<a href="${href(n.to)}" class="${on ? "active" : ""}"${on ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`;
     }).join("");
     $("#site-nav").innerHTML = links;
     $("#mobile-links").innerHTML = links;
@@ -84,17 +81,6 @@
           <span class="visually-hidden">${esc(m.count)}</span>
         </a></li>`;
     }).join("") + `</ol>`;
-  }
-  function galleryView(g) {
-    const ids = g.projects.filter(id => S.projects[id]);
-    const years = [...new Set(ids.map(id => S.projects[id].year).filter(Boolean))].sort();
-    return `
-      <header class="index-head grid-12">
-        <h1 class="label-strong">${esc(g.title)}</h1>
-        <p class="label">${ids.length} projects</p>
-        <p class="label">${esc(years.join("–"))}</p>
-      </header>
-      ${workList(ids, "work-list")}`;
   }
 
   /* ---------- Modules ---------- */
@@ -418,23 +404,6 @@
     touchX = null;
   });
 
-  /* ---------- Light / dark theme ----------
-     The inline script in <head> sets data-theme before first paint. */
-  function syncThemeButtons() {
-    const dark = document.documentElement.dataset.theme === "dark";
-    document.querySelectorAll("[data-theme-toggle]").forEach(b => {
-      b.textContent = dark ? "Light" : "Dark";
-      b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    });
-  }
-  document.querySelectorAll("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch {}
-    syncThemeButtons();
-  }));
-  syncThemeButtons();
-
   /* ---------- Mobile menu ---------- */
   const menu = $("#mobile-nav");
   const openMenu = () => { menu.classList.add("open"); menu.setAttribute("aria-hidden", "false"); document.body.classList.add("menu-open"); $(".close", menu).focus(); };
@@ -658,8 +627,8 @@
       ? all.reduce((n, m) => n + (m.type === "grid" ? m.images.length : m.type === "image" ? 1 : 0), 0)
       : filmsIn(p);
   }
-  function homeView(filter) {
-    const sections = HOME_SECTIONS.filter(s => !filter || s.id === filter).map(s => {
+  function homeView() {
+    const sections = HOME_SECTIONS.map(s => {
       const items = (S.galleries[s.id]?.projects || []).map(id => ({ id, p: S.projects[id] })).filter(x => x.p);
       if (!items.length) return "";
       const cards = items.map(({ id, p }) => {
@@ -670,17 +639,11 @@
           <p class="card-meta">${[n ? plural(n, s.unit) : s.label, esc(p.year || "")].filter(Boolean).join(", ")}</p>
         </a></li>`;
       }).join("");
-      // The Video and Photo pages carry their own large title, like About and Contact.
-      if (filter) return `<div class="page-body"><header class="opener grid-12"><div class="opener-title">
-        <h1>${pageTitle(S.galleries[s.id].heading || s.label)}</h1>
-        <div class="metas"><p class="meta"><span class="label dim">Contents</span><span class="label">${plural(items.length, "project")}</span></p></div>
-      </div></header><ul class="home-grid">${cards}</ul></div>`;
       return `<section class="home-section" aria-labelledby="home-${s.id}">
         <header class="home-head"><h2 id="home-${s.id}">${s.label}</h2><p>${plural(items.length, "project")}</p></header>
         <ul class="home-grid">${cards}</ul>
       </section>`;
     }).join("");
-    if (filter) return sections;
     const bio = (S.bio || []).map(line => `<span>${esc(line).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, to) => `<a href="${href(to)}">${t}</a>`)}</span>`).join(" ");
     return `<div class="home"><header class="bio"><h1>${esc(S.logo)}</h1><p>${bio}</p></header>${sections}</div>`;
   }
@@ -692,9 +655,9 @@
     let html, activeNav, title;
 
     if (r.kind === "home") {
-      html = homeView(r.filter);
-      activeNav = r.filter;
-      title = S.title + (r.filter ? " - " + (S.galleries[r.filter].pageTitle || S.galleries[r.filter].title) : "");
+      html = homeView();
+      activeNav = null;       // set while scrolling, by markSection
+      title = S.title;
     } else {
       html = projectView(r.id, r.data, r.kind === "project");
       activeNav = r.kind === "project" ? r.data.gallery : r.id;
@@ -704,7 +667,7 @@
     }
     document.title = title;
     // The home page carries the name in its bio, so the header leaves it out.
-    document.body.classList.toggle("is-home", r.kind === "home" && !r.filter);
+    document.body.classList.toggle("is-home", r.kind === "home");
     renderChrome(activeNav);
     app.innerHTML = html;
     fixWidows(app);
@@ -714,19 +677,55 @@
     wireForm(app);
     wireSequence(app);
     window.scrollTo(0, 0);
+    if (r.section) scrollToSection(r.section, false);
+  }
+
+  /* ---------- Video and Photo in the menu ----------
+     They scroll the home page: smoothly when it is already open, straight there from another page. */
+  function scrollToSection(id, smooth) {
+    const head = id && $(`#home-${id}`)?.parentElement;
+    const behavior = smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto";
+    if (head) head.scrollIntoView({ behavior, block: "start" });
+    else window.scrollTo({ top: 0, behavior });
+  }
+  // The menu lights up the section being looked at.
+  function markSection() {
+    if (!document.body.classList.contains("is-home")) return;
+    let now = null;
+    HOME_SECTIONS.forEach(s => { const h = $(`#home-${s.id}`); if (h && h.getBoundingClientRect().top < innerHeight * .4) now = s.id; });
+    if (!document.body.classList.contains("name-gone")) now = null;
+    document.querySelectorAll("#site-nav a, #mobile-links a").forEach(a => {
+      const on = !!now && a.getAttribute("href") === href(now);
+      a.classList.toggle("active", on);
+      on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+    });
   }
 
   // Pages swap instantly: nothing on the site fades.
   function navigate() {
     if (lb.classList.contains("open")) closeLightbox();
-    render();
+    const r = resolve(currentRoute()) || resolve(S.home);
+    if (r.kind === "home" && $(".home")) scrollToSection(r.section, true);
+    else render();
   }
   // Home: the small name joins the menu once the very large one has scrolled away.
   const checkName = () => {
     const name = $(".bio h1");
     document.body.classList.toggle("name-gone", !!name && name.getBoundingClientRect().bottom < 60);
+    markSection();
   };
   window.addEventListener("scroll", checkName, { passive: true });
   window.addEventListener("hashchange", () => { navigate(); checkName(); });
+  // Choosing the address already shown doesn't count as a change, so scroll there directly.
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#/"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.getAttribute("href") !== location.hash) return;
+    e.preventDefault();
+    navigate();
+  });
   navigate();
+  checkName();
+  // The web font changes line heights, so settle on the section again once it has loaded.
+  const first = resolve(currentRoute());
+  if (first?.section) document.fonts?.ready.then(() => { if (resolve(currentRoute())?.section === first.section) scrollToSection(first.section, false); });
 })();
