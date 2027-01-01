@@ -130,7 +130,8 @@ window.SITE = {
       ]
     },
 
-    // Space held for the film: add the still to `cover` and the video link to `embed`.
+    // Stills only while the film is being finished. To add it later, put
+    // { type: "video", embed: "LINK", ratio: "16/9", label: "Palindrome" } first in `modules`.
     "palindrome": {
       title: "Palindrome",
       year: "2026",
@@ -139,7 +140,6 @@ window.SITE = {
       homeStill: "images/palindrome/palindrome-home.jpg",   // home page only: the first still, moved down with extra sky above
       description: "A short film shot in New York City in summer 2026.",
       modules: [
-        { type: "video", embed: "", ratio: "16/9", label: "Palindrome" },
         { type: "grid", images: [
           { src: "images/palindrome/palindrome-01.jpg", w: 1999, h: 846, alt: "Still from Palindrome" },
           { src: "images/palindrome/palindrome-02.jpg", w: 1999, h: 846, alt: "Still from Palindrome" },
