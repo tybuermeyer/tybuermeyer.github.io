@@ -176,7 +176,9 @@
   // Photos read as a rhythm: one on its own, then two pairs, then one again.
   // A wide photo on its own runs edge to edge; every row is short enough to fit the screen.
   // If that would strand a narrower photo on its own, all the photos form one box instead.
-  function photoRows(images) {
+  // `rows` on a grid asks for the box directly, with that many rows.
+  function photoRows(images, rowCount) {
+    if (rowCount) return photoBox(images, rowCount);
     const beat = [1, 2, 2], rows = [];
     for (let i = 0, b = 0; i < images.length; b++) { const n = beat[b % 3]; rows.push(images.slice(i, i + n)); i += n; }
     if (rows.some(row => row.length === 1 && ratioOf(row[0]) < 1.6)) return photoBox(images);
@@ -195,9 +197,9 @@
   }
 
   // One solid box: every row runs the full width, in order, with rows as even in height as possible.
-  function photoBox(images) {
+  function photoBox(images, rowCount) {
     const r = images.map(ratioOf), total = r.reduce((a, b) => a + b, 0);
-    const count = Math.max(1, Math.round(total / 3.3)), ideal = total / count;
+    const count = rowCount || Math.max(1, Math.round(total / 3.3)), ideal = total / count;
     // best[i]: the most even way to lay out the first i photos.
     const best = [{ cost: 0, cuts: [] }];
     for (let i = 1; i <= r.length; i++) {
@@ -231,7 +233,7 @@
         // `crop` shows only part of the photo on the page; clicking still opens all of it.
         return `<div class="${isTall(m) ? "tall" : "bleed"}" style="--r:${ratioOf(m.crop ? { ratio: m.crop } : m).toFixed(4)}${m.focus ? `;--focus:${esc(m.focus)}` : ""}">${photoButton(m)}</div>`;
       case "grid":
-        return photoRows(m.images);
+        return photoRows(m.images, m.rows);
       case "form":
         return formHTML();
       default:
@@ -257,7 +259,7 @@
     const header = `
       <header class="opener grid-12 ${side ? "has-side" : ""} ${p.tags ? "has-tags" : ""}">
         <div class="opener-title">
-          <h1>${pageTitle(p.title)}</h1>
+          <h1${p.title.length > 20 ? ` class="long"` : ""}>${pageTitle(p.title)}</h1>
           ${rows.length ? `<div class="metas">
             ${rows.map(([k, v]) => `<div class="meta"><span class="label dim">${k}</span><span class="label">${esc(v)}</span></div>`).join("")}
             ${hasGrid ? `<div class="meta"><span class="label dim">View</span><button type="button" class="seq-btn label" data-sequence aria-label="View photos as a sequence">Sequence</button></div>` : ""}
@@ -283,7 +285,7 @@
     const pool = (S.galleries[p.gallery]?.projects || []).filter(x => x !== id && S.projects[x]);
     if (!pool.length) return "";
     const pick = pool.slice().sort(() => Math.random() - .5).slice(0, 3);
-    return `<section class="other-projects grid-12"><h2 class="label dim">More work</h2>${workList(pick, "work-list small")}</section>`;
+    return `<section class="other-projects grid-12"><h2 class="label dim">More ${p.gallery === "video" ? "video" : "photo"} work</h2>${workList(pick, "work-list small")}</section>`;
   }
 
   /* ---------- Contact form ---------- */
