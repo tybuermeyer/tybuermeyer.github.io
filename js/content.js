@@ -92,15 +92,15 @@ window.SITE = {
       title: "JMU SACM",
       year: "2026",
       dates: "2026–Current",             // shown on the project page instead of the year
-      // The list at the top of the page.
+      // The list at the top of the page: the first three on the left, the rest on the right.
       tags: { title: "Social & Marketing Work", items: [
         "Student Organization Night",
-        "Hispanic culture presentation",
         "LGBTQ+ Heritage Month",
         "Homecoming Parade",
         "Native American and Indigenous Peoples Heritage Month",
         "Madison Cares Parents Instagram video",
-        "Student Leadership De-Stress Fest radio ad"
+        "Student Leadership De-Stress Fest radio ad",
+        "Deep Dialogue Hispanic Heritage Month video"
       ] },
       gallery: "video",
       cover: CDN + "bc8bfd2a-7a74-470e-aef9-983bedb86efc_car_4x3.JPG?h=612f2923b9656b893de3bf3ea5002aa6",
@@ -112,9 +112,9 @@ window.SITE = {
         { type: "video", title: "Student Organization Night", text:
           "This Project was a recap video for the Student Organization night that JMU has every year. This project was very difficult as it was all inside and had very poor lighting. It was also very hard to film subjects as there were constant crowds of people moving in front of the camera. This pushed me to get different higher up angles as well as different perspectives.",
           embed: adobeVideo("VnHKoL3bDYH"), still: "assets/video/VnHKoL3bDYH.jpg", ratio: "16/9", label: "Student Organization Night recap" },
-        { type: "video", title: "Hispanic culture presentation", text:
+        { type: "video", title: "Deep Dialogue Hispanic Heritage Month video", text:
           "This project was for the Center of Multicultural Centers and helped me learn a lot about creating an interesting video from a simple topic. This was a standard presentation about Hispanic culture with only around 10 people attending the event. Through this project I learned how to keep the viewer engaged with the video while also learning about what culture is.",
-          embed: adobeVideo("NBaKEjob7Nt"), still: "assets/video/NBaKEjob7Nt.jpg", ratio: "9/16", label: "Hispanic culture presentation",
+          embed: adobeVideo("NBaKEjob7Nt"), still: "assets/video/NBaKEjob7Nt.jpg", ratio: "9/16", label: "Deep Dialogue Hispanic Heritage Month video",
           // Posted to Instagram, so it is shown the way it looks in the feed.
           post: {
             avatar: "assets/social/jmu-deepimpact-jmucmss.png",
