@@ -93,7 +93,7 @@ window.SITE = {
       year: "2026",
       dates: "2026–Current",             // shown on the project page instead of the year
       // The list at the top of the page: the first three on the left, the rest on the right.
-      tags: { title: "Social & Marketing Work", items: [
+      tags: { title: "Videography & Marketing Work", items: [
         "Student Organization Night",
         "LGBTQ+ Heritage Month",
         "Homecoming Parade",

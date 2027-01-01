@@ -188,6 +188,12 @@
     }).join("") + `</div>`;
   }
 
+  // The font tucks a few letter pairs together (ro, re, rv, ty) until they touch at
+  // this size, so the first letter of each gets a little more room.
+  function pageTitle(t) {
+    return esc(t).replace(/r(?=[aceoqv])|t(?=y)/g, '<span class="roomy">$&</span>').replace(/\/(?!span)/g, "/<wbr>");
+  }
+
   // One solid box: every row runs the full width, in order, with rows as even in height as possible.
   function photoBox(images) {
     const r = images.map(ratioOf), total = r.reduce((a, b) => a + b, 0);
@@ -251,7 +257,7 @@
     const header = `
       <header class="opener grid-12 ${side ? "has-side" : ""} ${p.tags ? "has-tags" : ""}">
         <div class="opener-title">
-          <h1>${esc(p.title).replace(/\//g, "/<wbr>")}</h1>
+          <h1>${pageTitle(p.title)}</h1>
           ${rows.length ? `<div class="metas">
             ${rows.map(([k, v]) => `<div class="meta"><span class="label dim">${k}</span><span class="label">${esc(v)}</span></div>`).join("")}
             ${hasGrid ? `<div class="meta"><span class="label dim">View</span><button type="button" class="seq-btn label" data-sequence aria-label="View photos as a sequence">Sequence</button></div>` : ""}
