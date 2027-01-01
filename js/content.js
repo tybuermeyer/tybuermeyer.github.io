@@ -39,7 +39,8 @@ window.SITE = {
   // [words](project-id) makes a link to that page.
   bio: [
     "Videographer and Photographer capturing stories that inspire.",
-    "Currently a videographer for [SACM](jmu-sacm-work) at James Madison University."
+    "Currently a videographer for [SACM](jmu-sacm-work) at James Madison University while studying Media Arts and Design, graduating in 2028.",
+    "Student at James Madison University."
   ],
 
   // The page shown at the bare address (no #). The original opens on Video.
