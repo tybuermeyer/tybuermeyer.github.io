@@ -541,10 +541,14 @@ body.lightbox-open { overflow: hidden; }
 .card-still { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--placeholder); }
 .card-still img { object-position: var(--focus, center); transition: scale .5s var(--ease); }
 .card-still .ph-label { display: none; }   /* the title is already underneath */
-.card-title { margin-top: 10px; font-size: var(--display-s); line-height: 1.2; letter-spacing: -.02em; font-weight: var(--medium); }
+.card-title { margin-top: 10px; font-size: var(--display-s); line-height: 1.2; letter-spacing: -.02em; font-weight: var(--medium); color: var(--dim); transition: color .15s; }   /* lights up like the menu */
 .card-meta { font-size: var(--label); font-style: italic; color: var(--dim); }
 /* Pointing at a project zooms its picture in slightly, inside its frame. */
-@media (hover: hover) { .card:hover .card-still img { scale: 1.06; } }
+@media (hover: hover) {
+  .card:hover .card-still img { scale: 1.06; }
+  .card:hover .card-title { color: var(--ink); }
+}
+.card:is(:focus-visible, :active) .card-title { color: var(--ink); }
 .card:focus-visible { background: none; outline: 2px solid var(--ink); outline-offset: 4px; }
 
 @media (max-width: 540px) {
