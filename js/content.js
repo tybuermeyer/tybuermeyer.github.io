@@ -97,7 +97,6 @@ window.SITE = {
         "Homecoming Parade",
         "Native American and Indigenous Peoples Heritage Month",
         "Madison Cares Parents Instagram video",
-        "Student Leadership De-Stress Fest radio ad",
         "Deep Dialogue Hispanic Heritage Month video"
       ] },
       gallery: "video",

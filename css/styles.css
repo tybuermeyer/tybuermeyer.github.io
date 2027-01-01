@@ -176,21 +176,24 @@ body.menu-open { overflow: hidden; }
 .tags { grid-column: 7 / 13; font-size: var(--label); line-height: 1.25; }
 .tags h2 { font-size: inherit; font-weight: 400; font-style: italic; }
 .tags ul { margin: 0; font-weight: var(--medium); }
-/* The description and the list (a heading and up to four rows, in two columns) are set in
-   five lines that run from the top of the title's letters to the bottom. All of it
+/* The description and the list (a heading, then two columns of three) are set in
+   lines that run from the top of the title's letters to the bottom. All of it
    is sized from the title, so it stays level at any width. */
 .opener.has-tags { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: calc(var(--display) * .24); }
 .has-tags .opener-title { grid-column: 1; grid-row: 1; }
 .has-tags h1 { white-space: nowrap; }
 .has-tags .metas { width: 0; min-width: 100%; }
 .has-tags .intro, .has-tags .tags { --line: calc(var(--display) * .161); margin-top: 0; font-size: calc(var(--display) * .112); line-height: var(--line); letter-spacing: -.01em; }
-/* Both columns of the list start level with the description: the heading and three
-   names on the left, four names on the right, in four rows as tall as its five lines. */
+/* The heading, then three names on the left and three on the right, side by side:
+   four rows as tall as the description's five lines. */
 .has-tags .tags { --line: calc(var(--display) * .2147); display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); column-gap: calc(var(--display) * .17); white-space: nowrap; }
 .has-tags .tags ul { display: contents; }
 .has-tags .tags h2 { grid-column: 1; grid-row: 1; }
 .has-tags .tags li { grid-column: 2; }
 .has-tags .tags li:nth-child(-n + 3) { grid-column: 1; }
+.has-tags .tags li:nth-child(3n + 1) { grid-row: 2; }
+.has-tags .tags li:nth-child(3n + 2) { grid-row: 3; }
+.has-tags .tags li:nth-child(3n + 3) { grid-row: 4; }
 .has-tags .intro { grid-column: 2; grid-row: 1; max-width: 22em; margin-top: calc(var(--display) * .031); font-size: calc(var(--display) * .117); }
 .has-tags .tags { grid-column: 3; grid-row: 1; }
 
