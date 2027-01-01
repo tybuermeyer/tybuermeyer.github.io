@@ -1,7 +1,8 @@
 /* ==========================================================================
    Ty Buermeyer — portfolio, brutalist type edition
    A strict 12-column grid with tight spacing that runs the full width of the page.
-   No borders or rules: structure comes from placement and scale.
+   Structure comes from placement and scale; the only rule is the thin line between
+   Video and Photo on the home page.
    Four levels, and only the first one shouts:
      1. Page title: very large and heavy. One per page.
      2. Section and video titles: medium size, medium weight (--display-m).
@@ -497,16 +498,17 @@ body.lightbox-open { overflow: hidden; }
 .home { margin-top: 36px; }
 .bio h1 {
   margin-left: -.05em; white-space: nowrap;
-  font-size: calc((100vw - 2 * var(--edge)) * .154); font-weight: var(--heavy);
+  font-size: calc((100vw - 2 * var(--edge)) * .131); font-weight: var(--heavy);
   letter-spacing: -.065em; line-height: .84;
 }
 .bio p { margin: calc(3vw + 16px) 0 72px; font-size: clamp(18px, 1.6vw, 30px); letter-spacing: -.02em; line-height: 1.25; color: var(--dim); }
 .bio p span { display: block; }
 .bio a { color: var(--ink); font-weight: var(--medium); }
 .bio a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.home-section + .home-section { margin-top: 80px; }
+/* A thin line, margin to margin, marks the change from one type of work to the next. */
+.home-section + .home-section { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--ink); }
 .home-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
-.home-head h2 { font-size: var(--display-m); line-height: 1.1; letter-spacing: -.03em; font-weight: var(--medium); }
+.home-head h2 { font-size: calc(var(--display-m) * 1.56); font-style: italic; line-height: 1.1; letter-spacing: -.03em; font-weight: var(--medium); }
 .home-head p { font-size: var(--label); font-style: italic; color: var(--dim); }
 
 .home-grid {
@@ -525,6 +527,6 @@ body.lightbox-open { overflow: hidden; }
 
 @media (max-width: 540px) {
   .bio p { margin: 28px 0 44px; }
-  .home-section + .home-section { margin-top: 52px; }
+  .home-section + .home-section { margin-top: 44px; padding-top: 24px; }
   .home-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
