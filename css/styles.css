@@ -541,6 +541,7 @@ body.lightbox-open { overflow: hidden; }
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px var(--pad); margin: 0;
 }
+.opener + .home-grid { margin-top: 48px; }
 .card { display: block; }
 .card-still { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--placeholder); }
 .card-still img { object-position: var(--focus, center); transition: scale .5s var(--ease); }
@@ -559,4 +560,5 @@ body.lightbox-open { overflow: hidden; }
   .bio p { margin: 28px 0 44px; }
   .home-section + .home-section { margin-top: 44px; padding-top: 24px; }
   .home-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .opener + .home-grid { margin-top: 32px; }
 }

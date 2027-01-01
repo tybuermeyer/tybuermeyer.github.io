@@ -670,11 +670,17 @@
           <p class="card-meta">${[n ? plural(n, s.unit) : s.label, esc(p.year || "")].filter(Boolean).join(", ")}</p>
         </a></li>`;
       }).join("");
+      // The Video and Photo pages carry their own large title, like About and Contact.
+      if (filter) return `<div class="page-body"><header class="opener grid-12"><div class="opener-title">
+        <h1>${pageTitle(S.galleries[s.id].heading || s.label)}</h1>
+        <div class="metas"><p class="meta"><span class="label dim">Contents</span><span class="label">${plural(items.length, "project")}</span></p></div>
+      </div></header><ul class="home-grid">${cards}</ul></div>`;
       return `<section class="home-section" aria-labelledby="home-${s.id}">
         <header class="home-head"><h2 id="home-${s.id}">${s.label}</h2><p>${plural(items.length, "project")}</p></header>
         <ul class="home-grid">${cards}</ul>
       </section>`;
     }).join("");
+    if (filter) return sections;
     const bio = (S.bio || []).map(line => `<span>${esc(line).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, to) => `<a href="${href(to)}">${t}</a>`)}</span>`).join(" ");
     return `<div class="home"><header class="bio"><h1>${esc(S.logo)}</h1><p>${bio}</p></header>${sections}</div>`;
   }
@@ -698,7 +704,7 @@
     }
     document.title = title;
     // The home page carries the name in its bio, so the header leaves it out.
-    document.body.classList.toggle("is-home", r.kind === "home");
+    document.body.classList.toggle("is-home", r.kind === "home" && !r.filter);
     renderChrome(activeNav);
     app.innerHTML = html;
     fixWidows(app);

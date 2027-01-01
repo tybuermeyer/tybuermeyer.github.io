@@ -63,11 +63,13 @@ window.SITE = {
     work: {
       title: "Photography",
       pageTitle: "Photo",
+      heading: "Photography",   // the large title on the Photo page
       projects: ["copy-of-irelanddemark", "portugtal", "bus", "savannah-pt2"]
     },
     video: {
       title: "Videography",
       pageTitle: "Video",
+      heading: "Video",         // the large title on the Video page
       projects: ["jmu-sacm-work", "palindrome", "videography", "irelanddemark"]
     }
   },
