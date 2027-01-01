@@ -236,6 +236,7 @@ window.SITE = {
       year: "2025",
       gallery: "work",
       cover: CDN + "da45e8e4-9970-4fee-bbb9-c9513efd74cd_car_4x3.jpg?h=86d6f71f7622860ba9fd7b265cf3d019",
+      homeStill: CDN + "60f64ad7-d53a-4633-b96d-5562296a9881_rw_1920.jpg?h=a8e8cfd9c6f07e9ff45ae0e68bf3c849",   // the picture on the home page
       description: "As a Methodist Christian, my church has always been in the community and helping those in need. I was able to capture the connection of my Church and the High school serving the community in unison. My goal was to capture the kindness that was being expressed by both parties.",
       modules: [
         { type: "grid", rows: 3, images: [   // `rows`: how many rows the photos share; fewer rows makes a shorter page
@@ -256,6 +257,7 @@ window.SITE = {
       year: "2025",
       gallery: "work",
       cover: CDN + "8dddca62-7f4b-4335-9364-6a672537c265_car_4x3.png?h=c6e520f0ce0d6b48e1d541c188a1b225",
+      homeStill: CDN + "abbe3d67-7078-4782-b042-2e274a48c0bd_rw_1920.png?h=3d454f2160a9b4fb23bb97ef2569cb50",   // the picture on the home page
       description: "Visiting Savannah for the first time was an experience I will never forget. I had traveled down to pay a visit to one of my best friends who goes to school down there, and the city was captivating. There was so much to explore in a new city and lots of variety throughout the city. I decided to capture pictures throughout my journey to Savannah and back to better express the adventure.",
       modules: [
         { type: "grid", images: [
