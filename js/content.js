@@ -235,7 +235,7 @@ window.SITE = {
       cover: CDN + "da45e8e4-9970-4fee-bbb9-c9513efd74cd_car_4x3.jpg?h=86d6f71f7622860ba9fd7b265cf3d019",
       description: "As a Methodist Christian, my church has always been in the community and helping those in need. I was able to capture the connection of my Church and the High school serving the community in unison. My goal was to capture the kindness that was being expressed by both parties.",
       modules: [
-        { type: "grid", images: [
+        { type: "grid", rows: 4, images: [   // `rows`: how many rows the photos share; fewer rows makes a shorter page
           { src: CDN + "96e3e2f8-1b6f-4e2e-8936-95d4aa2276d0_rw_1920.jpg?h=a1770bb6c10ca2512ee585f19008ecb5", w: 1920, h: 1193 },
           { src: CDN + "c9614dd2-ec42-4a44-aad2-d2c9b6d4f82a_rw_1920.jpg?h=e8add7e45c5cb5e2c47fb1db655ce836", w: 1920, h: 1090 },
           { src: CDN + "5956d712-aed5-462f-8909-7a5afa15d845_rw_1920.jpg?h=f6887886dc8d1a545779f3bcc2368287", w: 1920, h: 1080 },

@@ -181,6 +181,8 @@ body.menu-open { overflow: hidden; }
   letter-spacing: -.024em; overflow-wrap: normal;
   line-height: 1; margin-block: -.07em;   /* room between two lines, without adding space around one */
 }
+/* A long title is sized to run across the page on one line. */
+@media (min-width: 541px) { .opener h1.long { font-size: min(var(--display), (100vw - 2 * var(--edge)) * .0745); white-space: nowrap; } }
 .opener h1 .roomy { letter-spacing: .014em; }
 .metas { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: calc(var(--display) * .2 + 12px); }
 .meta { display: flex; gap: 6px; }
