@@ -178,8 +178,10 @@ body.menu-open { overflow: hidden; }
 .opener h1 {
   margin-left: -.05em;   /* lines the heavy letters up with the text below */
   font-size: var(--display); font-weight: var(--heavy);
-  letter-spacing: -.06em; line-height: .86; overflow-wrap: normal;
+  letter-spacing: -.024em; overflow-wrap: normal;
+  line-height: 1; margin-block: -.07em;   /* room between two lines, without adding space around one */
 }
+.opener h1 .roomy { letter-spacing: .014em; }
 .metas { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: calc(var(--display) * .2 + 12px); }
 .meta { display: flex; gap: 6px; }
 .meta .label:first-child { font-style: italic; }
@@ -201,7 +203,7 @@ body.menu-open { overflow: hidden; }
 .has-tags .tags ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); column-gap: calc(var(--display) * .17); white-space: nowrap; }
 .has-tags .tags li { grid-column: 2; }
 .has-tags .tags li:nth-child(-n + 3) { grid-column: 1; }
-.has-tags .intro { grid-column: 2; grid-row: 1; max-width: 22em; font-size: calc(var(--display) * .126); }
+.has-tags .intro { grid-column: 2; grid-row: 1; max-width: 22em; font-size: calc(var(--display) * .117); }
 .has-tags .tags { grid-column: 3; grid-row: 1; }
 
 .has-side .opener-title { grid-row: 1; }
