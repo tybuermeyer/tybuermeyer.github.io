@@ -46,8 +46,7 @@ window.SITE = {
   // The page shown at the bare address (no #). The original opens on Video.
   home: "index",               // the combined home: every project, videos first
 
-  // Header links. "video" and "work" are filters on the home page
-  // (click again to show everything).
+  // Header links. "video" and "work" scroll to that part of the home page.
   nav: [
     { label: "Video", to: "video" },
     { label: "Photo", to: "work" },
@@ -58,19 +57,15 @@ window.SITE = {
   footer: "© 2026 Ty Buermeyer",
 
   /* ------------------------------------------------------------------------
-     GALLERIES — the cover lists. Order of `projects` = order on the page.
+     GALLERIES — the two parts of the home page. Order of `projects` = order on the page.
      ------------------------------------------------------------------------ */
   galleries: {
     work: {
       title: "Photography",
-      pageTitle: "Photo",
-      heading: "Photo",         // the large title on the Photo page
       projects: ["copy-of-irelanddemark", "portugtal", "bus", "savannah-pt2"]
     },
     video: {
       title: "Videography",
-      pageTitle: "Video",
-      heading: "Video",         // the large title on the Video page
       projects: ["jmu-sacm-work", "palindrome", "videography", "irelanddemark"]
     }
   },
@@ -96,13 +91,12 @@ window.SITE = {
       year: "2026",
       dates: "2026–Current",             // shown on the project page instead of the year
       // The list at the top of the page: the first three on the left, the rest on the right.
-      tags: { title: "Videography & Marketing Work", items: [
+      tags: { title: "Project titles", items: [
         "Student Organization Night",
         "LGBTQ+ Heritage Month",
         "Homecoming Parade",
         "Native American and Indigenous Peoples Heritage Month",
         "Madison Cares Parents Instagram video",
-        "Student Leadership De-Stress Fest radio ad",
         "Deep Dialogue Hispanic Heritage Month video"
       ] },
       gallery: "video",
