@@ -508,7 +508,7 @@ body.lightbox-open { overflow: hidden; }
 /* A thin line, margin to margin, marks the change from one type of work to the next. */
 .home-section + .home-section { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--ink); }
 .home-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
-.home-head h2 { font-size: calc(var(--display-m) * 1.2); font-style: italic; line-height: 1.1; letter-spacing: -.03em; font-weight: var(--medium); }
+.home-head h2 { font-size: calc(var(--display-m) * 1.56); font-style: italic; line-height: 1.1; letter-spacing: -.03em; font-weight: var(--medium); }
 .home-head p { font-size: var(--label); font-style: italic; color: var(--dim); }
 
 .home-grid {
