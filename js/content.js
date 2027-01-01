@@ -144,7 +144,7 @@ window.SITE = {
       gallery: "video",
       cover: "images/palindrome/palindrome-01.jpg",
       homeStill: "images/palindrome/palindrome-home.jpg",   // home page only: the first still, moved down with extra sky above
-      description: "A short film shot in New York City in summer 2026.",
+      description: "A short film shot in New York City in the summer of 2026, with the director of photography being Ty Buermeyer. The short film was created in a 3-week program supported by James Madison University, led by an all-student crew with professional actors hired in New York City. The film is currently still being produced and will be out mid-2027.",
       modules: [
         { type: "grid", images: [
           { src: "images/palindrome/palindrome-01.jpg", w: 1999, h: 846, alt: "Still from Palindrome" },
