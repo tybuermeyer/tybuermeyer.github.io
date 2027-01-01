@@ -14,6 +14,8 @@
                                 Vimeo    https://player.vimeo.com/video/VIDEO_ID
    - `ratio` is "16/9" for landscape or "9/16" for vertical (phone) video.
    - Leave `embed` as "" to show a placeholder.
+   - Or use `file` for a video in this folder, like "assets/video/sacm/clip.mp4".
+     Export it at 1080p first: GitHub refuses files over 100 MB.
    ========================================================================== */
 
 // The original images are hosted on Adobe Portfolio's CDN. They load from there
@@ -120,12 +122,12 @@ window.SITE = {
             url: ""                       // paste the link to the post here
           } },
 
-        // The rest of the work, as small tiles. FILLER: add a short text,
-        // the video link (embed) and its picture (still) to each.
+        // The rest of the work, as small tiles. `file` is a video kept in this
+        // folder (use `embed` for a link). FILLER: add a short text to each.
         { type: "tiles", title: "More SACM videos", items: [
-          { title: "LGBTQ+ Heritage Month", text: "One short line about this video.", embed: "", still: "" },
-          { title: "Native American and Indigenous Peoples Heritage Month", text: "One short line about this video.", embed: "", still: "" },
-          { title: "Homecoming Parade", text: "One short line about this video.", embed: "", still: "" }
+          { title: "LGBTQ+ Heritage Month", text: "", file: "assets/video/sacm/lgbtq-heritage-month.mp4", still: "assets/video/sacm/lgbtq-heritage-month.jpg", ratio: "9/16" },
+          { title: "Native American and Indigenous Peoples Heritage Month", text: "", file: "assets/video/sacm/native-american-heritage-month.mp4", still: "assets/video/sacm/native-american-heritage-month.jpg", ratio: "9/16" },
+          { title: "Homecoming Parade", text: "", file: "assets/video/sacm/homecoming-parade.mp4", still: "assets/video/sacm/homecoming-parade.jpg", ratio: "9/16" }
         ]}
       ]
     },
@@ -156,7 +158,7 @@ window.SITE = {
       title: "Portugal",
       year: "2025",
       gallery: "video",
-      cover: CDN + "5f2112a5-2595-4afd-a1c7-bea7b7c671a2_car_4x3.jpg?h=d9606a76e20fb03a6e980c8b2a73de3c",
+      cover: "images/portugal/portugal-cover.jpg",
       focus: "top",   // which part of the still to keep when the home page crops it to 16:9
       description: "",
       modules: [

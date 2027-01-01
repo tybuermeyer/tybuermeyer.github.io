@@ -63,7 +63,7 @@
 
   // Highlighted videos plus any tiles that have a video in them.
   const filmsIn = (p) => (p.modules || []).flatMap(m => m.type === "row" ? m.items : [m])
-    .reduce((n, m) => n + (m.type === "video" ? 1 : m.type === "tiles" ? m.items.filter(t => t.embed).length : 0), 0);
+    .reduce((n, m) => n + (m.type === "video" ? 1 : m.type === "tiles" ? m.items.filter(t => t.embed || t.file).length : 0), 0);
 
   /* ---------- Project metadata (shown in the brutalist index) ---------- */
   function meta(p) {
@@ -134,12 +134,29 @@
   // so one click starts the film with sound; the still then steps out of the way.
   // On touch screens the still only fills in until the player's own cover has loaded.
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const PLAY = `<span class="play-button"><svg viewBox="0 0 24 24"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.4-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6Z"/></svg></span>`;
   function videoHTML(m) {
+    // A video file kept with the site. Nothing downloads until someone presses Play.
+    if (m.file) return `<video src="${esc(m.file)}" preload="none" playsinline${m.still ? ` poster="${esc(m.still)}"` : ""} aria-label="${esc(m.label || "Video")}"></video>
+      <button type="button" class="still file-play" aria-label="Play ${esc(m.label || "video")}">${m.still ? `<img class="fill" src="${esc(m.still)}" alt="" loading="lazy">` : ""}${PLAY}</button>`;
     if (!m.embed) return placeholder(m.label || "Video");
     const still = m.still
-      ? `<div class="still${canHover.matches ? "" : " until-loaded"}" aria-hidden="true"><img class="fill" src="${esc(m.still)}" alt="" fetchpriority="high">${canHover.matches ? `<span class="play-button"><svg viewBox="0 0 24 24"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.4-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6Z"/></svg></span>` : ""}</div>` : "";
+      ? `<div class="still${canHover.matches ? "" : " until-loaded"}" aria-hidden="true"><img class="fill" src="${esc(m.still)}" alt="" fetchpriority="high">${canHover.matches ? PLAY : ""}</div>` : "";
     return `<iframe src="${esc(m.embed)}" title="${esc(m.label || "Video")}" allow="autoplay; fullscreen; picture-in-picture"></iframe>${still}`;
   }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".file-play");
+    if (!btn) return;
+    const v = btn.previousElementSibling;
+    btn.remove();
+    v.controls = true;
+    v.play().catch(() => {});   // if the browser refuses, the controls are there to press
+    v.focus({ preventScroll: true });
+  });
+  // Starting one video file pauses the others.
+  document.addEventListener("play", (e) => {
+    document.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); });
+  }, true);
   document.addEventListener("load", (e) => {
     const still = e.target.nextElementSibling;
     if (e.target.tagName === "IFRAME" && still?.classList.contains("until-loaded")) setTimeout(() => still.remove(), 4000);
@@ -182,7 +199,7 @@
         return `<section class="tiles">
           <h2 class="project-title">${esc(m.title || "More videos")}</h2>
           <ul>${m.items.map(t => `<li>
-            <div class="tile-media">${videoHTML({ ...t, label: t.title })}</div>
+            <div class="tile-media" style="--r:${ratioOf(t).toFixed(4)}">${videoHTML({ ...t, label: t.title })}</div>
             <h3>${esc(t.title)}</h3>${t.text ? `<p class="dim">${esc(t.text)}</p>` : ""}</li>`).join("")}</ul>
         </section>`;
       case "image":
