@@ -238,12 +238,14 @@ body.menu-open { overflow: hidden; }
   aspect-ratio: var(--r);
 }
 @supports (height: 100svh) { .tall { --fit: max(400px, calc(100svh - 157px)); } }
-.bleed iframe, .tall iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.bleed :is(iframe, video), .tall :is(iframe, video) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
 
 .passage { width: calc(50% - var(--pad) / 2); margin-left: auto; }
 .passage > p { max-width: 72ch; }
 
 .still { pointer-events: none; background: var(--placeholder); }
+.still.file-play { pointer-events: auto; padding: 0; border: 0; cursor: pointer; }
+.still.file-play:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .still, .photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .photo { cursor: zoom-in; }
 /* Frosted circle in the center of the still. Smaller on tiles. */
@@ -287,7 +289,7 @@ body.menu-open { overflow: hidden; }
 .feed-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; }
 .feed-head img { width: 36px; height: 36px; flex: none; }
 .feed-media { position: relative; aspect-ratio: var(--box); overflow: hidden; background: var(--placeholder); }
-.feed-media iframe { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: var(--r); translate: 0 -50%; border: 0; background: #000; }
+.feed-media :is(iframe, video) { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: var(--r); translate: 0 -50%; border: 0; background: #000; }
 .feed-icons { display: flex; gap: 16px; padding: 12px 0 10px; }
 .feed-icons svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .feed-icons svg:last-child { margin-left: auto; }
@@ -296,8 +298,8 @@ body.menu-open { overflow: hidden; }
 
 /* The rest of the work, as tiles */
 .tiles ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--pad); margin: 20px 0 0; }
-.tile-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--placeholder); }
-.tile-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tile-media { position: relative; aspect-ratio: var(--r, 16 / 9); overflow: hidden; background: var(--placeholder); }
+.tile-media :is(iframe, video) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .tile-media .ph-label { display: none; }
 .tiles h3 { margin-top: 10px; font-size: var(--text); font-weight: 500; line-height: 1.35; }
 .tiles li p { font-size: var(--text); line-height: 1.35; }
