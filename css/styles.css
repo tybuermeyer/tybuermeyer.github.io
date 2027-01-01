@@ -172,7 +172,7 @@ body.menu-open { overflow: hidden; }
    A very large title, with the details and description directly under it.
    When a project has a list of work (has-tags), the description and the list sit
    beside the title instead, so the first video starts higher up the screen.
-   About keeps its portrait on the right (has-side). */
+   About sets its text, centered, level with the portrait on the right (has-side). */
 .opener { margin-top: 40px; align-items: start; row-gap: 36px; }
 .opener-title { grid-column: 1 / -1; }
 .opener h1 {
@@ -194,13 +194,16 @@ body.menu-open { overflow: hidden; }
 .has-tags .intro { grid-column: 7 / 10; grid-row: 1; font-size: clamp(16px, 1.15vw, 24px); }
 .has-tags .tags { grid-column: 10 / 13; grid-row: 1; font-size: clamp(14px, 1vw, 20px); }
 
-.opener.has-side { grid-template-rows: auto 1fr auto; }
-.has-side .opener-title { grid-column: 1 / 7; grid-row: 1; }
-.has-side .intro { grid-column: 1 / 7; grid-row: 2; padding: 0 var(--pad) 24px 0; }
+.has-side .opener-title { grid-row: 1; }
+.has-side h1 { font-size: calc(var(--display) * 1.18); }
+.has-side .intro { grid-column: 1 / 7; grid-row: 2; align-self: center; padding: 0 2.5vw; text-align: center; }
+.has-side .intro p { text-wrap: balance; }
 .has-side .lead-in { grid-column: 1 / 7; grid-row: 3; }
-.has-side .opener-media { grid-column: 7 / 13; grid-row: 1 / 4; }
+.has-side .opener-media { grid-column: 7 / 13; grid-row: 2; align-self: center; }
+.has-side .opener-media img { object-position: var(--focus, center); transition: scale .5s var(--ease); }
+@media (hover: hover) { .has-side .opener-media .photo:hover img { scale: 1.06; } }
 .has-side .opener-media .tall { width: 100%; }
-.has-side .intro { font-size: clamp(18px, 1.8vw, 34px); line-height: 1.22; }
+.has-side .intro { font-size: clamp(18px, 1.72vw, 34px); line-height: 1.25; }
 
 .seq-btn { color: var(--ink); transition: opacity .15s; }
 .seq-btn:hover { opacity: .55; }
@@ -330,6 +333,9 @@ body.menu-open { overflow: hidden; }
   width: min(100%, calc((100vh - 80px) * var(--sum) + var(--gaps) * var(--pad)));
 }
 .photo-row:nth-child(even) { margin-left: auto; }
+/* One box: full-width rows, the same gap everywhere. */
+.photo-box > .photo-row { width: 100%; }
+.photo-box > * + * { margin-top: var(--pad); }
 .photo-cell { flex: var(--r) 1 0; min-width: 0; aspect-ratio: var(--r); }
 
 /* ---------- More work ---------- */
@@ -441,6 +447,8 @@ body.lightbox-open { overflow: hidden; }
   :root { --read: 18px; }
   .opener, .opener.has-side { display: block; margin-top: 28px; }
   .intro, .tags, .has-side .intro { padding: 24px 0 0; }
+  .opener.has-side { display: flex; flex-direction: column; align-items: stretch; row-gap: 0; }
+  .has-side .intro, .has-side .opener-media { align-self: stretch; }
   .has-tags .intro { font-size: var(--read); }
   .has-tags .tags { font-size: var(--text); }
   .opener-media { margin-top: 32px; }
@@ -462,6 +470,7 @@ body.lightbox-open { overflow: hidden; }
   .photos > * + *, .photos > .photo-row + .photo-row { margin-top: var(--pad); }
   .photo-row { display: block; width: 100%; }
   .photo-cell { width: min(100%, calc((100vh - 120px) * var(--r))); }
+  .photo-box .photo-cell { width: 100%; }
   .photo-cell.wide { width: calc(100% + 2 * var(--edge)); margin-left: calc(-1 * var(--edge)); }
   .photo-cell + .photo-cell { margin-top: var(--pad); }
 }
@@ -508,7 +517,7 @@ body.lightbox-open { overflow: hidden; }
 /* A thin line, margin to margin, marks the change from one type of work to the next. */
 .home-section + .home-section { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--ink); }
 .home-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
-.home-head h2 { font-size: calc(var(--display-m) * 1.443); font-style: italic; line-height: 1.1; letter-spacing: -.03em; font-weight: var(--medium); }
+.home-head h2 { font-size: calc(var(--display-m) * 1.443); font-style: italic; line-height: 1.1; letter-spacing: .025em; font-weight: var(--medium); }
 .home-head p { font-size: var(--label); font-style: italic; color: var(--dim); }
 
 .home-grid {

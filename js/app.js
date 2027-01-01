@@ -175,15 +175,34 @@
   }
   // Photos read as a rhythm: one on its own, then two pairs, then one again.
   // A wide photo on its own runs edge to edge; every row is short enough to fit the screen.
+  // If that would strand a narrower photo on its own, all the photos form one box instead.
   function photoRows(images) {
     const beat = [1, 2, 2], rows = [];
     for (let i = 0, b = 0; i < images.length; b++) { const n = beat[b % 3]; rows.push(images.slice(i, i + n)); i += n; }
+    if (rows.some(row => row.length === 1 && ratioOf(row[0]) < 1.6)) return photoBox(images);
     return `<div class="photos">` + rows.map(row => {
       const sum = row.reduce((n, p) => n + ratioOf(p), 0);
       if (row.length === 1 && sum >= 1.6) return `<div class="bleed" style="--r:${sum.toFixed(4)}">${photoButton(row[0])}</div>`;
       return `<div class="photo-row" style="--sum:${sum.toFixed(4)};--gaps:${row.length - 1}">`
         + row.map(p => `<div class="photo-cell${ratioOf(p) >= 1.3 ? " wide" : ""}" style="--r:${ratioOf(p).toFixed(4)}">${photoButton(p)}</div>`).join("") + `</div>`;
     }).join("") + `</div>`;
+  }
+
+  // One solid box: every row runs the full width, in order, with rows as even in height as possible.
+  function photoBox(images) {
+    const r = images.map(ratioOf), total = r.reduce((a, b) => a + b, 0);
+    const count = Math.max(1, Math.round(total / 3.3)), ideal = total / count;
+    // best[i]: the most even way to lay out the first i photos.
+    const best = [{ cost: 0, cuts: [] }];
+    for (let i = 1; i <= r.length; i++) {
+      for (let j = 0; j < i; j++) {
+        const sum = r.slice(j, i).reduce((a, b) => a + b, 0);
+        const cost = best[j].cost + Math.log(sum / ideal) ** 2;
+        if (!best[i] || cost < best[i].cost) best[i] = { cost, cuts: [...best[j].cuts, [j, i]] };
+      }
+    }
+    return `<div class="photos photo-box">` + best[r.length].cuts.map(([a, b]) => `<div class="photo-row">`
+      + images.slice(a, b).map(p => `<div class="photo-cell" style="--r:${ratioOf(p).toFixed(4)}">${photoButton(p)}</div>`).join("") + `</div>`).join("") + `</div>`;
   }
 
   function moduleHTML(m) {
@@ -203,7 +222,8 @@
             <h3>${esc(t.title)}</h3>${t.text ? `<p class="dim">${esc(t.text)}</p>` : ""}</li>`).join("")}</ul>
         </section>`;
       case "image":
-        return `<div class="${isTall(m) ? "tall" : "bleed"}" style="--r:${ratioOf(m).toFixed(4)}">${photoButton(m)}</div>`;
+        // `crop` shows only part of the photo on the page; clicking still opens all of it.
+        return `<div class="${isTall(m) ? "tall" : "bleed"}" style="--r:${ratioOf(m.crop ? { ratio: m.crop } : m).toFixed(4)}${m.focus ? `;--focus:${esc(m.focus)}` : ""}">${photoButton(m)}</div>`;
       case "grid":
         return photoRows(m.images);
       case "form":
