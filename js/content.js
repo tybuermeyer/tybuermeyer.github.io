@@ -279,7 +279,9 @@ window.SITE = {
       modules: [
         { type: "text", text:
           "I’m Ty, a videographer and photographer passionate about capturing stories that inspire. Ever since I picked up my first camera, I’ve been fascinated by the power of visuals to tell stories and create meaning in life. I started creating with photos as it was hard to understand editing software. I quickly fell in love with video and began to learn how to edit and create new meaningful content. Whether through photos or video, I strive to create engaging stories that evoke emotion and connection. Through storytelling, I hope to turn moments into lasting memories and give life to ideas through a creative lens." },
-        { type: "image", src: CDN + "42fc4107-ec03-4d04-a52d-6222b02023dc_rw_1920.JPG?h=d2e4b9ac4493802bd3eaede073f0033d", w: 1920, h: 2396, alt: "Portrait of Ty Buermeyer under a stone archway" }
+        { type: "image", src: CDN + "42fc4107-ec03-4d04-a52d-6222b02023dc_rw_1920.JPG?h=d2e4b9ac4493802bd3eaede073f0033d", w: 1920, h: 2396,
+          crop: "16/9", focus: "50% 60%",   // the part shown on the page; a higher second number means less headroom
+          alt: "Portrait of Ty Buermeyer under a stone archway" }
       ]
     },
 
