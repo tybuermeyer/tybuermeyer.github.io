@@ -236,7 +236,7 @@ window.SITE = {
       year: "2025",
       gallery: "work",
       cover: CDN + "da45e8e4-9970-4fee-bbb9-c9513efd74cd_car_4x3.jpg?h=86d6f71f7622860ba9fd7b265cf3d019",
-      homeStill: CDN + "60f64ad7-d53a-4633-b96d-5562296a9881_rw_1920.jpg?h=a8e8cfd9c6f07e9ff45ae0e68bf3c849",   // the picture on the home page
+      homeStill: CDN + "cd8fdd67-5030-4733-a73a-a016f589cff9_rw_1920.jpg?h=2a5f6d791be05fe843f453c0651c7935",   // the picture on the home page
       description: "As a Methodist Christian, my church has always been in the community and helping those in need. I was able to capture the connection of my Church and the High school serving the community in unison. My goal was to capture the kindness that was being expressed by both parties.",
       modules: [
         { type: "grid", rows: 3, images: [   // `rows`: how many rows the photos share; fewer rows makes a shorter page
