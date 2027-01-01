@@ -246,13 +246,14 @@
       <header class="opener grid-12 ${side ? "has-side" : ""} ${p.tags ? "has-tags" : ""}">
         <div class="opener-title">
           <h1${p.title.length > 20 ? ` class="long"` : ""}>${pageTitle(p.title)}</h1>
+          ${intro && p.tags ? `<div class="intro">${intro}</div>` : ""}
           ${rows.length ? `<div class="metas">
             ${rows.map(([k, v]) => `<div class="meta"><span class="label dim">${k}</span><span class="label">${esc(v)}</span></div>`).join("")}
             ${hasGrid ? `<div class="meta"><span class="label dim">View</span><button type="button" class="seq-btn label" data-sequence aria-label="View photos as a sequence">Sequence</button></div>` : ""}
           </div>` : ""}
         </div>
         ${p.tags ? `<div class="tags label"><h2 class="dim">${esc(p.tags.title)}</h2><ul>${p.tags.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
-        ${intro ? `<div class="intro">${intro}</div>` : ""}
+        ${intro && !p.tags ? `<div class="intro">${intro}</div>` : ""}
         ${side ? `<div class="opener-media">${moduleHTML(side)}</div>` : ""}
         ${leadIn ? `<div class="lead-in">${paragraphs(leadIn.text)}</div>` : ""}
       </header>`;
