@@ -32,7 +32,7 @@
   --label: 15px;
   --read: clamp(16px, 1.3vw, 24px);   /* project text; grows a little on big screens */
   --nav: 18px;            /* name, tagline and menu in the header */
-  --gap-xl: 72px;         /* space between major blocks */
+  --gap-xl: 96px;         /* space between major blocks */
 
   --ease: cubic-bezier(.25, .1, .25, 1);
   color-scheme: light;
@@ -172,14 +172,14 @@ body.menu-open { overflow: hidden; }
    When a project has a list of work (has-tags), the description and the list sit
    beside the title instead, so the first video starts higher up the screen.
    About keeps its portrait on the right (has-side). */
-.opener { margin-top: 12px; align-items: start; row-gap: 20px; }
+.opener { margin-top: 40px; align-items: start; row-gap: 36px; }
 .opener-title { grid-column: 1 / -1; }
 .opener h1 {
   margin-left: -.05em;   /* lines the heavy letters up with the text below */
   font-size: var(--display); font-weight: var(--heavy);
   letter-spacing: -.06em; line-height: .86; overflow-wrap: normal;
 }
-.metas { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: calc(var(--display) * .2); }
+.metas { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: calc(var(--display) * .2 + 12px); }
 .meta { display: flex; gap: 6px; }
 .meta .label:first-child { font-style: italic; }
 .meta .label:last-child { font-weight: var(--medium); }
@@ -215,7 +215,7 @@ body.menu-open { overflow: hidden; }
   position: relative;
   width: 100vw;
   height: calc(100vh - var(--seq-offset, 300px)); min-height: 360px;
-  margin: 20px 0 0 calc(50% - 50vw);
+  margin: 36px 0 0 calc(50% - 50vw);
   overflow: hidden;
   background: #0b0b0b;
   user-select: none;
@@ -238,10 +238,10 @@ body.menu-open { overflow: hidden; }
 /* ---------- Videos, photos and text ----------
    Everything fits the screen. Wide media runs edge to edge; tall media is
    sized by the height of the screen and keeps its space around it. */
-.modules { margin-top: 20px; }
-.has-side + .modules { margin-top: 40px; }
-.modules > * + * { margin-top: 32px; }
-.modules > .project + *, .modules > * + .project { margin-top: 48px; }
+.modules { margin-top: 48px; }
+.has-side + .modules { margin-top: 80px; }
+.modules > * + * { margin-top: 64px; }
+.modules > .project + *, .modules > * + .project { margin-top: 92px; }
 
 .bleed, .tall, .photo-cell { position: relative; overflow: hidden; background: var(--placeholder); }
 .bleed {
@@ -286,7 +286,7 @@ body.menu-open { overflow: hidden; }
 .project-media { grid-column: 1 / -1; }
 /* Wide video: runs edge to edge, with its title and text side by side under it. */
 .project-caption {
-  grid-column: 1 / -1; margin-top: 16px;
+  grid-column: 1 / -1; margin-top: 24px;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--pad); align-items: start;
 }
 /* Tall or posted video: the title and text fill the rest of the row, level with its middle. */
@@ -314,7 +314,7 @@ body.menu-open { overflow: hidden; }
 .feed-date a { color: var(--ink); }
 
 /* The rest of the work, as tiles */
-.tiles ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--pad); margin: 16px 0 0; }
+.tiles ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--pad); margin: 24px 0 0; }
 .tile-media { position: relative; aspect-ratio: var(--r, 16 / 9); overflow: hidden; background: var(--placeholder); }
 .tile-media :is(iframe, video) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .tile-media .ph-label { display: none; }
@@ -322,7 +322,7 @@ body.menu-open { overflow: hidden; }
 .tiles li p { font-size: var(--text); line-height: 1.35; }
 
 /* Photo rows: photos in a row share one height and are never cropped */
-.photos > * + * { margin-top: var(--pad); }
+.photos > * + * { margin-top: 36px; }
 .photos > .photo-row + .photo-row { margin-top: var(--pad); }
 .photo-row {
   display: flex; gap: var(--pad);
@@ -332,9 +332,15 @@ body.menu-open { overflow: hidden; }
 .photo-cell { flex: var(--r) 1 0; min-width: 0; aspect-ratio: var(--r); }
 
 /* ---------- More work ---------- */
-.other-projects { margin-top: var(--gap-xl); align-items: start; }
-.other-projects h2 { grid-column: 1 / 5; font-size: var(--display-m); font-weight: var(--medium); letter-spacing: -.03em; line-height: 1.15; }
-.other-projects .work-list { grid-column: 5 / 13; margin-top: 0; }
+/* One line across the page: the heading, then the projects side by side. */
+.other-projects { display: flex; align-items: baseline; justify-content: space-between; gap: 32px; margin-top: var(--gap-xl); }
+.other-projects h2, .other-projects .work-title { font-size: clamp(22px, 2.2vw, 44px); font-weight: var(--medium); letter-spacing: -.03em; line-height: 1.15; white-space: nowrap; }
+.other-projects .work-list { display: contents; }
+.other-projects li { position: relative; line-height: 1.15; white-space: nowrap; }
+.other-projects:hover .work-row:not(:hover) :is(.work-title, .work-year) { color: var(--dim); }
+/* The picture appears just above the project you point at. */
+.other-projects .work-thumb { top: auto; bottom: calc(100% + 14px); left: 0; right: auto; width: 22vw; aspect-ratio: 16 / 9; }
+.other-projects li:last-child .work-thumb { left: auto; right: 0; }
 
 /* ---------- Contact form (filled fields, no strokes) ---------- */
 .module-form { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--pad); }
@@ -406,7 +412,7 @@ body.lightbox-open { overflow: hidden; }
 
 /* ---------- Tablet (≤ 932px) ---------- */
 @media (max-width: 932px) {
-  :root { --edge: 20px; --pad: 14px; --gap-xl: 64px; }
+  :root { --edge: 20px; --pad: 14px; --gap-xl: 80px; }
   .site-header { grid-template-columns: 1fr auto; }
   .site-nav, .site-header > .theme-toggle { display: none; }
   .hamburger { display: block; }
@@ -416,8 +422,13 @@ body.lightbox-open { overflow: hidden; }
   .index-head > :nth-child(3) { grid-column: 9 / 13; }
   .work-thumb { display: none; }
   .work-list:hover .work-title, .work-list:hover .work-year { color: var(--ink); }
-  .other-projects h2 { grid-column: 1 / -1; padding: 0 0 8px; }
-  .other-projects .work-list { grid-column: 1 / -1; }
+  /* Still one line: on a narrow screen it slides sideways under the heading. */
+  .other-projects { display: block; }
+  .other-projects .work-list {
+    display: flex; gap: 28px; margin: 12px calc(-1 * var(--edge)) 0; padding: 0 var(--edge) 4px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .other-projects .work-list::-webkit-scrollbar { display: none; }
   .site-footer > :nth-child(1) { grid-column: 1 / 5; }
   .site-footer > :nth-child(2) { grid-column: 5 / 9; }
   .site-footer > :nth-child(3) { grid-column: 9 / 12; }
@@ -428,16 +439,16 @@ body.lightbox-open { overflow: hidden; }
 /* ---------- One column (≤ 720px): the page simply reads downwards ---------- */
 @media (max-width: 720px) {
   :root { --read: 18px; }
-  .opener, .opener.has-side { display: block; margin-top: 20px; }
-  .intro, .tags, .has-side .intro { padding: 16px 0 0; }
+  .opener, .opener.has-side { display: block; margin-top: 28px; }
+  .intro, .tags, .has-side .intro { padding: 24px 0 0; }
   .has-tags .intro { font-size: var(--read); }
   .has-tags .tags { font-size: var(--text); }
-  .opener-media { margin-top: 20px; }
-  .lead-in { margin-top: 24px; }
-  .modules { margin-top: 20px; }
-  .has-side + .modules { margin-top: 20px; }
-  .modules > * + * { margin-top: 24px; }
-  .modules > .passage + * { margin-top: 16px; }
+  .opener-media { margin-top: 32px; }
+  .lead-in { margin-top: 36px; }
+  .modules { margin-top: 32px; }
+  .has-side + .modules { margin-top: 28px; }
+  .modules > * + * { margin-top: 40px; }
+  .modules > .passage + * { margin-top: 24px; }
   .contact-form { grid-template-columns: minmax(0, 1fr); }
   .project, .project.is-tall { display: block; }
   .project-caption, .project.is-tall .project-caption { display: block; margin-top: 14px; padding-left: 0; }
@@ -446,8 +457,8 @@ body.lightbox-open { overflow: hidden; }
   /* On a phone the post fills the width, just like the real feed. */
   .feed { width: calc(100% + 2 * var(--edge)); max-width: none; margin-left: calc(-1 * var(--edge)); }
   .feed > :not(.feed-media) { padding-left: 14px; padding-right: 14px; }
-  .modules > .project + *, .modules > * + .project { margin-top: 40px; }
-  .tiles ul { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .modules > .project + *, .modules > * + .project { margin-top: 56px; }
+  .tiles ul { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .photos > * + *, .photos > .photo-row + .photo-row { margin-top: var(--pad); }
   .photo-row { display: block; width: 100%; }
   .photo-cell { width: min(100%, calc((100vh - 120px) * var(--r))); }
@@ -457,7 +468,7 @@ body.lightbox-open { overflow: hidden; }
 
 /* ---------- Phone (≤ 540px) ---------- */
 @media (max-width: 540px) {
-  :root { --edge: 16px; --pad: 12px; --display: 12.6vw; --display-m: 27px; --display-s: 19px; --gap-xl: 56px; }
+  :root { --edge: 16px; --pad: 12px; --display: 12.6vw; --display-m: 27px; --display-s: 19px; --gap-xl: 68px; }
   .index-head > :nth-child(1) { grid-column: 1 / 7; }
   .index-head > :nth-child(2) { grid-column: 7 / 13; }
   .index-head > :nth-child(3) { grid-column: 7 / 13; grid-row: 2; }
@@ -484,24 +495,24 @@ body.lightbox-open { overflow: hidden; }
 .is-home.name-gone .brand { visibility: visible; }
 .is-home .role { display: none; }
 
-.home { margin-top: 12px; }
+.home { margin-top: 36px; }
 .bio h1 {
   margin-left: -.05em; white-space: nowrap;
   font-size: calc((100vw - 2 * var(--edge)) * .154); font-weight: var(--heavy);
   letter-spacing: -.065em; line-height: .84;
 }
-.bio p { margin: calc(3vw + 8px) 0 48px; font-size: clamp(18px, 1.6vw, 30px); letter-spacing: -.02em; line-height: 1.25; color: var(--dim); }
+.bio p { margin: calc(3vw + 16px) 0 72px; font-size: clamp(18px, 1.6vw, 30px); letter-spacing: -.02em; line-height: 1.25; color: var(--dim); }
 .bio p span { display: block; }
 .bio a { color: var(--ink); font-weight: var(--medium); }
 .bio a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.home-section + .home-section { margin-top: 64px; }
-.home-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.home-section + .home-section { margin-top: 80px; }
+.home-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
 .home-head h2 { font-size: var(--display-m); line-height: 1.1; letter-spacing: -.03em; font-weight: var(--medium); }
 .home-head p { font-size: var(--label); font-style: italic; color: var(--dim); }
 
 .home-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px var(--pad); margin: 0;
+  gap: 36px var(--pad); margin: 0;
 }
 .card { display: block; }
 .card-still { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--placeholder); }
@@ -514,7 +525,7 @@ body.lightbox-open { overflow: hidden; }
 .card:focus-visible { background: none; outline: 2px solid var(--ink); outline-offset: 4px; }
 
 @media (max-width: 540px) {
-  .bio p { margin: 24px 0 32px; }
-  .home-section + .home-section { margin-top: 40px; }
-  .home-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .bio p { margin: 28px 0 44px; }
+  .home-section + .home-section { margin-top: 52px; }
+  .home-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
