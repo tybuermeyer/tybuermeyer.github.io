@@ -332,15 +332,14 @@ body.menu-open { overflow: hidden; }
 .photo-cell { flex: var(--r) 1 0; min-width: 0; aspect-ratio: var(--r); }
 
 /* ---------- More work ---------- */
-/* One line across the page: the heading, then the projects side by side. */
-.other-projects { display: flex; align-items: baseline; justify-content: space-between; gap: 32px; margin-top: var(--gap-xl); }
+/* One line from the left: the heading, then the projects close together beside it. */
+.other-projects { display: flex; align-items: baseline; gap: clamp(24px, 2.6vw, 52px); margin-top: var(--gap-xl); }
 .other-projects h2, .other-projects .work-title { font-size: clamp(22px, 2.2vw, 44px); font-weight: var(--medium); letter-spacing: -.03em; line-height: 1.15; white-space: nowrap; }
 .other-projects .work-list { display: contents; }
 .other-projects li { position: relative; line-height: 1.15; white-space: nowrap; }
 .other-projects:hover .work-row:not(:hover) :is(.work-title, .work-year) { color: var(--dim); }
 /* The picture appears just above the project you point at. */
 .other-projects .work-thumb { top: auto; bottom: calc(100% + 14px); left: 0; right: auto; width: 22vw; aspect-ratio: 16 / 9; }
-.other-projects li:last-child .work-thumb { left: auto; right: 0; }
 
 /* ---------- Contact form (filled fields, no strokes) ---------- */
 .module-form { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--pad); }
