@@ -235,7 +235,7 @@ window.SITE = {
       cover: CDN + "da45e8e4-9970-4fee-bbb9-c9513efd74cd_car_4x3.jpg?h=86d6f71f7622860ba9fd7b265cf3d019",
       description: "As a Methodist Christian, my church has always been in the community and helping those in need. I was able to capture the connection of my Church and the High school serving the community in unison. My goal was to capture the kindness that was being expressed by both parties.",
       modules: [
-        { type: "grid", rows: 4, images: [   // `rows`: how many rows the photos share; fewer rows makes a shorter page
+        { type: "grid", rows: 3, images: [   // `rows`: how many rows the photos share; fewer rows makes a shorter page
           { src: CDN + "96e3e2f8-1b6f-4e2e-8936-95d4aa2276d0_rw_1920.jpg?h=a1770bb6c10ca2512ee585f19008ecb5", w: 1920, h: 1193 },
           { src: CDN + "c9614dd2-ec42-4a44-aad2-d2c9b6d4f82a_rw_1920.jpg?h=e8add7e45c5cb5e2c47fb1db655ce836", w: 1920, h: 1090 },
           { src: CDN + "5956d712-aed5-462f-8909-7a5afa15d845_rw_1920.jpg?h=f6887886dc8d1a545779f3bcc2368287", w: 1920, h: 1080 },
@@ -243,10 +243,7 @@ window.SITE = {
           { src: CDN + "2995c213-d04e-448e-a3d5-4a81a37ef495_rw_1920.jpg?h=2ebfb51727f7d9023bec273677c218c6", w: 1920, h: 945 },
           { src: CDN + "60f64ad7-d53a-4633-b96d-5562296a9881_rw_1920.jpg?h=a8e8cfd9c6f07e9ff45ae0e68bf3c849", w: 1920, h: 1080 },
           { src: CDN + "d6fe745e-b5a9-40c1-83d5-888307c8c9a2_rw_1920.jpg?h=b05aaecaf8481c2102e206d9dcf2c8db", w: 1920, h: 1129 },
-          { src: CDN + "f168a35e-6076-4dd2-9787-be7f1e083468_rw_1920.jpg?h=fa8c5b8292e0641709b19929ae74c866", w: 1920, h: 1080 },
-          { src: CDN + "2c66921f-1171-40f0-b19b-e9c84c290d6f_rw_1920.jpg?h=0d45c743a59e53ed443b6c960768bd64", w: 1920, h: 1408 },
-          { src: CDN + "3c6b063d-0c68-4f1a-bd03-458f32963c2b_rw_1920.jpg?h=7372450bcf044b3e18154092dfea6c6f", w: 1920, h: 1080 },
-          { src: CDN + "282cccdc-cf2c-46d6-a493-6df85b0fbffa_rw_1920.jpg?h=336213fd4488a866900f51600365534c", w: 1920, h: 1080 }
+          { src: CDN + "f168a35e-6076-4dd2-9787-be7f1e083468_rw_1920.jpg?h=fa8c5b8292e0641709b19929ae74c866", w: 1920, h: 1080 }
         ]}
       ]
     },
